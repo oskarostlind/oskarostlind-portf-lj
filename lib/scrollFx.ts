@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type DependencyList, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type DependencyList,
+  type RefObject,
+} from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -58,31 +64,60 @@ export function hasMotion(): boolean {
  * kvar som riktiga textnoder mellan maskerna.
  * ------------------------------------------------------------------------ */
 
-/** Återställer elementet till oskuren text och glömmer uppdelningen. */
+/**
+ * Barnnoderna som fanns innan elementet delades upp — React:s egna noder.
+ *
+ * Uppdelningen får inte ersätta dem med nya: har elementet flera textbarn
+ * (t.ex. `— {t("signature")}` i Manifest) håller React referenser till
+ * just de textnoderna och uppdaterar/tar bort dem direkt. Därför flyttas
+ * originalen undan och sätts tillbaka orörda, i stället för att texten
+ * skrivs om med `textContent`.
+ */
+const originals = new WeakMap<HTMLElement, Node[]>();
+
+/** Återställer elementet till React:s ursprungliga noder och glömmer uppdelningen. */
 export function restoreText(el: HTMLElement): void {
   const stored = el.dataset.fxSource;
   if (stored === undefined) return;
-  el.textContent = stored;
+  // Finns inga masker kvar har React själv skrivit ny text sedan
+  // uppdelningen — då är React:s nya noder facit och lämnas orörda.
+  if (el.querySelector(":scope > .fx-word-mask, :scope > .fx-line-mask")) {
+    const nodes = originals.get(el);
+    if (nodes) el.replaceChildren(...nodes);
+    else el.textContent = stored;
+  }
+  originals.delete(el);
   el.removeAttribute("aria-label");
   delete el.dataset.fxSource;
   delete el.dataset.fxSplit;
 }
 
+/** Återställer all uppdelad text inom `scope`, inklusive `scope` självt. */
+export function restoreAllText(scope: HTMLElement): void {
+  if (scope.dataset.fxSource !== undefined) restoreText(scope);
+  scope
+    .querySelectorAll<HTMLElement>("[data-fx-source]")
+    .forEach((el) => restoreText(el));
+}
+
 /**
- * Läser originaltexten och nollställer elementet inför en ny uppdelning.
+ * Läser originaltexten och tömmer elementet inför en ny uppdelning.
+ * Returnerar `null` — och lämnar elementet orört — om texten är tom.
+ *
+ * En tidigare uppdelning rivs först, så att vi alltid utgår från React:s
+ * egna noder — och därmed från den text React senast skrev, inte en kopia.
  *
  * OBS: lagringsnyckeln måste vara `fxSource`, INTE `fxText` — komponenterna
  * använder `data-fx-text` som tomt markörattribut i JSX, vilket React
  * renderar som strängen "true". Hade vi läst samma nyckel skulle "true"
  * ersätta rubriktexten (det hände i prod 2026-08-14).
  */
-function prepare(el: HTMLElement): string {
-  const stored = el.dataset.fxSource;
-  if (stored !== undefined) {
-    el.textContent = stored;
-    return stored;
-  }
+function prepare(el: HTMLElement): string | null {
+  restoreText(el);
   const text = el.textContent ?? "";
+  if (!text.trim()) return null;
+  originals.set(el, Array.from(el.childNodes));
+  el.replaceChildren();
   el.dataset.fxSource = text;
   el.setAttribute("aria-label", text.trim());
   return text;
@@ -95,9 +130,8 @@ export function splitWords(el: HTMLElement): HTMLElement[] {
   }
 
   const text = prepare(el);
-  if (!text.trim()) return [];
+  if (text === null) return [];
 
-  el.textContent = "";
   for (const part of text.split(/(\s+)/)) {
     if (!part) continue;
     if (!part.trim()) {
@@ -132,10 +166,9 @@ export function splitLines(el: HTMLElement): HTMLElement[] {
   }
 
   const text = prepare(el);
+  if (text === null) return [];
   const words = text.trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
 
-  el.textContent = "";
   const probes: HTMLElement[] = [];
   words.forEach((word, i) => {
     const probe = document.createElement("span");
@@ -175,13 +208,27 @@ export function splitLines(el: HTMLElement): HTMLElement[] {
  * Scener och presets
  * ------------------------------------------------------------------------ */
 
-/** Tidslinje som spelas när scenen kommer in i vyn — som regel en gång. */
+/**
+ * Tidslinje som spelas när scenen kommer in i vyn — en gång.
+ *
+ * "En gång" uttrycks med `toggleActions: "play none none none"`, INTE med
+ * ScrollTriggers `once`. `once` får triggern att döda sig själv så fort den
+ * passerats, och en tidslinjetrigger refreshas först en tick efter att den
+ * skapats. Monteras en sida som redan är nedscrollad (språkbyte, bakåt-
+ * navigering) skapas många sådana scener i samma frame; nästa trigger som
+ * refreshas tvingar fram deras refresh, flera av dem passerar och tar bort
+ * sig ur ScrollTriggers lista mitt i loopen, och GSAP 3.15 läser förbi
+ * listans slut ("Cannot read properties of undefined (reading 'end')").
+ * Scenen som kastade sattes aldrig upp och dess text förblev dold. Med
+ * `toggleActions` spelas tidslinjen fortfarande bara en gång — `play()` på
+ * en färdigspelad tidslinje gör ingenting — men triggern lever kvar tills
+ * `ctx.revert()` städar den.
+ */
 export function fxScene(
   trigger: Element,
   opts: {
     start?: string;
     end?: string | (() => string);
-    once?: boolean;
     scrub?: number | boolean;
   } = {}
 ): Timeline {
@@ -192,7 +239,7 @@ export function fxScene(
       start: opts.start ?? FX.start,
       end: opts.end,
       scrub: opts.scrub,
-      once: opts.scrub ? undefined : (opts.once ?? true),
+      toggleActions: opts.scrub ? undefined : "play none none none",
     },
   });
 }
@@ -360,6 +407,13 @@ export function fxCardGrid(grid: HTMLElement): () => void {
  * ------------------------------------------------------------------------ */
 
 /**
+ * Layout-effekt i webbläsaren, vanlig effekt på servern (där ingen av dem
+ * körs — det här tystar bara varningen om useLayoutEffect vid SSR).
+ */
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
  * Kör `setup` en gång per scen, inuti en `gsap.context()` som rivs i cleanup.
  *
  * Uppsättningen väntar in två saker innan den mäter något:
@@ -368,6 +422,20 @@ export function fxCardGrid(grid: HTMLElement): () => void {
  *  - en frame, så att SmoothScroll hunnit registrera ScrollTrigger och tända
  *    `has-motion` (React kör effekter barn först).
  *
+ * Rivningen MÅSTE däremot ske i en layout-effekt. En pinnad ScrollTrigger
+ * (se Process) flyttar in sin trigger i en `div.pin-spacer`, och text-
+ * uppdelningen flyttar undan React:s textnoder. Vid ruttbyte tar React bort
+ * sidans DOM i commit-fasen, och en `useEffect`-cleanup körs först EFTER
+ * det: React försökte ta bort `<section>` ur `<main>` medan den låg i
+ * GSAP:s pin-spacer, `removeChild` kastade och hela sajten föll
+ * ("Application error"). Layout-effekters cleanup körs i samma commit,
+ * innan React tar bort komponentens DOM, så där hinner `ctx.revert()` lägga
+ * tillbaka exakt de noder React äger.
+ *
+ * Uppsättningen ligger kvar i `useEffect` — samma tidpunkt som förut, efter
+ * SmoothScroll:s effekt. Startas den från layout-fasen kan framen hinna gå
+ * innan `has-motion` är tänd, och då hoppas scenen tyst över.
+ *
  * `setup` får returnera en egen städfunktion — gsap.context kör den vid revert.
  */
 export function useScrollFx<T extends HTMLElement = HTMLDivElement>(
@@ -375,6 +443,17 @@ export function useScrollFx<T extends HTMLElement = HTMLDivElement>(
   deps: DependencyList = []
 ): RefObject<T | null> {
   const ref = useRef<T>(null);
+  const teardown = useRef<(() => void) | null>(null);
+
+  // Rivs före React:s DOM-ändringar — se ovan. Effekten nedan städar bara
+  // om den här inte redan har gjort det.
+  useIsomorphicLayoutEffect(
+    () => () => {
+      teardown.current?.();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    deps
+  );
 
   useEffect(() => {
     const scope = ref.current;
@@ -397,11 +476,18 @@ export function useScrollFx<T extends HTMLElement = HTMLDivElement>(
     if (fonts && fonts.status !== "loaded") fonts.ready.then(start, start);
     else start();
 
-    return () => {
+    const revert = () => {
+      if (cancelled) return;
       cancelled = true;
       cancelAnimationFrame(frame);
+      // Ordningen spelar roll: först tweens och ScrollTriggers (pinnen släpper
+      // sin pin-spacer), sedan texten tillbaka till React:s egna noder.
       ctx?.revert();
+      restoreAllText(scope);
+      if (teardown.current === revert) teardown.current = null;
     };
+    teardown.current = revert;
+    return revert;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
