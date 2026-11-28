@@ -239,7 +239,9 @@ for (const profile of Object.keys(PROFILES)) {
   for (const from of ["/", "/arbeten", "/hemsida-lulea"]) {
     add(profile, `case -> bakåt: ${from}`, async (p) => {
       await go(p, from);
-      const card = p.locator("main article a").first();
+      // Bara kasuskorten: prissektionens paket är också <article> men länkar
+      // till /kontakt, så en bar `main article a` träffade fel kort.
+      const card = p.locator('main article a[href*="/arbeten/"], main article a[href*="/work/"]').first();
       await card.scrollIntoViewIfNeeded();
       await sleep(p, 900);
       await card.click();

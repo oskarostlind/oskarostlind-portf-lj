@@ -26,7 +26,7 @@
     },
     "lulea": {
       "title": "Websites in Luleå — web developer for businesses in Norrbotten",
-      "description": "Web developer in Luleå building websites for small businesses in Norrbotten. Fixed price before work starts, quote forms that bring in enquiries, and a CMS if you want to edit the content yourself."
+      "description": "Web developer in Luleå building websites for small businesses in Norrbotten, from SEK 2,900 + 249/month. Quote form and a CMS if you want to edit it yourself."
     }
   },
   "nav": {
@@ -253,7 +253,7 @@
     "faq": {
       "price": {
         "q": "What does a website cost?",
-        "a": "It depends on the scope — the number of pages and whether you need a quote form or a CMS. You always get a fixed price before work starts."
+        "a": "Prices start at SEK 2,900 one-off + SEK 249/month, excl. VAT — see the packages on this page. If you need something bigger, such as an online shop, a booking system or integrations, you get a fixed price before work begins."
       },
       "time": {
         "q": "How long does it take to build a website?",
@@ -274,6 +274,58 @@
       "after": {
         "q": "What happens after launch?",
         "a": "I'm still around for changes, troubleshooting and further development when something comes up."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Three packages, clear prices",
+    "intro": "A one-off price for the build and a fixed monthly fee. Pick the package that fits the size of the site.",
+    "popular": "Most popular",
+    "oneOff": "one-off",
+    "cta": "Get started",
+    "ctaFor": " with the {name} package",
+    "footnote": "Prices excl. VAT. No lock-in, one month's notice. A domain name is extra if you don't already have one. If you need something bigger – an online shop, a booking system or integrations – you get a fixed price before work begins.",
+    "catalogName": "Website packages",
+    "packages": {
+      "start": {
+        "name": "Start",
+        "price": "SEK 2,900",
+        "monthly": "+ SEK 249/month",
+        "features": [
+          "One page (single-page site) with your business, services and contact details",
+          "Contact form that emails you",
+          "Built for mobile",
+          "Technical SEO",
+          "Hosting included"
+        ],
+        "schema": "Single-page site with your business, services and contact details, contact form, mobile layout, technical SEO and hosting. Monthly fee SEK 249, excl. VAT."
+      },
+      "foretag": {
+        "name": "Business",
+        "price": "SEK 5,900",
+        "monthly": "+ SEK 399/month",
+        "features": [
+          "Up to 6 pages",
+          "Quote form",
+          "CMS where you edit text and images yourself",
+          "Structured data and sitemap for local visibility on Google",
+          "Visitor statistics",
+          "Hosting included"
+        ],
+        "schema": "Up to 6 pages, quote form, CMS, structured data and sitemap for local visibility on Google, visitor statistics and hosting. Monthly fee SEK 399, excl. VAT."
+      },
+      "plus": {
+        "name": "Plus",
+        "price": "SEK 9,900",
+        "monthly": "+ SEK 699/month",
+        "features": [
+          "Up to 15 pages",
+          "Everything in Business",
+          "One hour of changes per month included",
+          "Monthly report on visits and enquiries"
+        ],
+        "schema": "Up to 15 pages, everything in Business, one hour of changes per month and a monthly report on visits and enquiries. Monthly fee SEK 699, excl. VAT."
       }
     }
   }

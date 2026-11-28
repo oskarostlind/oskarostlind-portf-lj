@@ -6,8 +6,10 @@ import Reveal from "@/components/ui/Reveal";
 import SectionHead from "@/components/ui/SectionHead";
 import Process from "@/components/sections/Process";
 import CTA from "@/components/sections/CTA";
+import Pricing, { pricingPackages } from "@/components/sections/Pricing";
 import { routing } from "@/i18n/routing";
 import { getProject, type Project } from "@/lib/projects";
+import { site } from "@/lib/site";
 
 /* Lokal landningssida: svarar på "hemsida Luleå / webbutvecklare Luleå".
    All text ligger i messages (namespace `lulea`). Frågorna renderas som
@@ -47,6 +49,7 @@ export default async function LuleaPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "lulea" });
+  const tp = await getTranslations({ locale, namespace: "pricing" });
   const cases = caseSlugs
     .map((slug) => getProject(slug))
     .filter((p): p is Project => Boolean(p));
@@ -61,12 +64,42 @@ export default async function LuleaPage({
     })),
   };
 
+  /* Paketen som Offer i en OfferCatalog. `price` är engångspriset; schema.org
+     har inget fält för löpande avgift, så månadsavgiften står i description.
+     provider pekar på ProfessionalService-noden som JsonLd redan skriver ut. */
+  const serviceData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: t("title"),
+    provider: { "@id": `${site.url}/#service` },
+    areaServed: [
+      { "@type": "City", name: site.locality },
+      { "@type": "AdministrativeArea", name: site.region },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: tp("catalogName"),
+      itemListElement: pricingPackages.map((pkg) => ({
+        "@type": "Offer",
+        name: tp(`packages.${pkg.id}.name`),
+        description: tp(`packages.${pkg.id}.schema`),
+        price: String(pkg.price),
+        priceCurrency: "SEK",
+      })),
+    },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         // Statisk text från messages — ingen användarinmatning.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <script
+        type="application/ld+json"
+        // Statisk text från messages — ingen användarinmatning.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData) }}
       />
 
       <PageHead eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
@@ -106,6 +139,8 @@ export default async function LuleaPage({
           </ul>
         </div>
       </section>
+
+      <Pricing />
 
       {cases.length > 0 && (
         <section className="shell pb-20 md:pb-28">

@@ -9,6 +9,10 @@ Kontakt: info@oskarostlind.se — svar inom 1–3 arbetsdagar.
 ## Tjänster
 
 - [Hemsida för företag i Luleå](https://oskarostlind.se/hemsida-lulea): Kompletta hemsidor åt småföretag i Luleå och Norrbotten, med offertformulär, teknisk SEO och CMS vid behov. Typisk leveranstid 2–5 veckor.
+  - Start: 2 900 kr engångs + 249 kr/mån. Ensidessajt med kontaktformulär, mobilanpassning, teknisk SEO och drift.
+  - Företag: 5 900 kr engångs + 399 kr/mån. Upp till 6 sidor, offertformulär, CMS, strukturerad data och sitemap, besöksstatistik och drift.
+  - Plus: 9 900 kr engångs + 699 kr/mån. Upp till 15 sidor, allt i Företag, en timmes ändringar per månad och månadsrapport.
+  - Priser exklusive moms, ingen bindningstid (en månads uppsägning). Större projekt får fast pris innan arbetet börjar.
 - [Alla tjänster](https://oskarostlind.se/tjanster): Kompletta hemsidor, frontend (React, Next.js, TypeScript), backend och API (PostgreSQL, Prisma, Stripe) samt CRM och integrationer.
 
 ## Arbeten
