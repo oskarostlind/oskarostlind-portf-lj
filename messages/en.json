@@ -2,11 +2,11 @@
   "meta": {
     "name": "Oskar Östlind",
     "role": "Web developer",
-    "siteTitle": "Oskar Östlind — Web developer",
-    "defaultDescription": "I build complete digital solutions: websites, frontend, backend and CRM. From first sketch to shipped system.",
+    "siteTitle": "Oskar Östlind — Web developer in Luleå, Sweden",
+    "defaultDescription": "Web developer in Luleå, Sweden. I build complete digital solutions for businesses in Norrbotten and beyond: websites, frontend, backend and CRM.",
     "home": {
-      "title": "Oskar Östlind — I build digital experiences that sell",
-      "description": "Web developer building complete digital solutions. Websites, frontend, backend and CRM — from first sketch to shipped system."
+      "title": "Oskar Östlind — Web developer in Luleå | Websites that sell",
+      "description": "Web developer in Luleå, Sweden, building websites, frontend, backend and CRM for businesses in Norrbotten and beyond — from first sketch to shipped system."
     },
     "work": {
       "title": "Work",
@@ -14,15 +14,19 @@
     },
     "services": {
       "title": "Services",
-      "description": "Complete websites, frontend, backend and APIs, plus CRM systems and integrations."
+      "description": "Complete websites, frontend, backend and APIs, plus CRM systems and integrations. Web developer in Luleå for businesses across Norrbotten."
     },
     "about": {
       "title": "About",
-      "description": "Who I am, how I work and the tools I use."
+      "description": "Web developer in Luleå, Sweden: who I am, how I work and the tools I use."
     },
     "contact": {
       "title": "Contact",
       "description": "Tell me what you want to build and I'll reply within 1–3 business days."
+    },
+    "lulea": {
+      "title": "Websites in Luleå — web developer for businesses in Norrbotten",
+      "description": "Web developer in Luleå building websites for small businesses in Norrbotten. Fixed price before work starts, quote forms that bring in enquiries, and a CMS if you want to edit the content yourself."
     }
   },
   "nav": {
@@ -38,13 +42,14 @@
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
     "language": "Language",
-    "switchTo": "Switch to Swedish"
+    "switchTo": "Switch to Swedish",
+    "lulea": "Websites in Luleå"
   },
   "preloader": {
     "label": "Loading"
   },
   "hero": {
-    "eyebrow": "Web developer · Sweden",
+    "eyebrow": "Web developer · Luleå, Sweden",
     "titleLine1": "I build",
     "titleLine2": "digital experiences",
     "titleLine3": "that sell",
@@ -173,7 +178,7 @@
   "about": {
     "eyebrow": "About",
     "title": "I build things meant to last",
-    "intro": "I'm Oskar Östlind and I build complete digital solutions — from the interface people click on to the database and payment flow behind it.",
+    "intro": "I'm Oskar Östlind, based in Luleå, Sweden, and I build complete digital solutions — from the interface people click on to the database and payment flow behind it.",
     "body1": "I started with Python and small scripts. That grew into Flask applications with users and payments, and from there into Next.js, TypeScript and native iOS apps. That path still shows in how I work: I want to understand the whole system, not just my layer of it.",
     "body2": "Right now I mostly build on Next.js with TypeScript, PostgreSQL and Prisma, with Stripe for payments and Capacitor when something needs to become a real app. But the tool is rarely the point — the point is that what gets built can be trusted.",
     "body3": "I work freelance and prefer to work close to whoever is commissioning. Short distances, fast decisions and a staging link you can follow the whole way.",
@@ -223,5 +228,53 @@
     "title": "Page not found",
     "body": "The link may be outdated or misspelled.",
     "cta": "Back to home"
+  },
+  "lulea": {
+    "eyebrow": "Luleå · Norrbotten",
+    "title": "Websites for businesses in Luleå",
+    "intro": "I'm a web developer in Luleå building websites for small businesses in Norrbotten — sites that are fast, show up on Google and bring in enquiries.",
+    "body1": "Many local businesses have a website that merely exists: slow on mobile, hard to find on Google and with no easy way to request a quote. The job then goes to whichever competitor shows up first in the search.",
+    "body2": "I build the whole site from scratch — structure, design, content in place, contact or quote form, search engine optimisation and hosting. You get a fixed price before anything is built and can follow the work on a test link throughout.",
+    "body3": "I'm based in Luleå, so here we can meet in person when needed. If you're in Piteå, Boden, Kalix, Gällivare or Kiruna, phone or video works just as well.",
+    "includedTitle": "What's included",
+    "included": {
+      "build": "Design and development from scratch, built for mobile",
+      "form": "Contact or quote form that emails you directly",
+      "seo": "Technical SEO so you're found locally on Google",
+      "cms": "A CMS if you want to edit text and images yourself",
+      "launch": "Domain, deployment and visitor statistics",
+      "care": "Support after launch — I'm still around when something needs changing"
+    },
+    "casesTitle": "Client sites I've built",
+    "casesIntro": "Two examples of sites built for smaller businesses.",
+    "areasTitle": "Where I work",
+    "areasBody": "I'm based in Luleå and take on work across Norrbotten: Luleå, Piteå, Boden, Älvsbyn, Kalix, Haparanda, Gällivare and Kiruna. The work is done digitally, so the rest of Sweden works just as well.",
+    "faqTitle": "Common questions",
+    "faq": {
+      "price": {
+        "q": "What does a website cost?",
+        "a": "It depends on the scope — the number of pages and whether you need a quote form or a CMS. You always get a fixed price before work starts."
+      },
+      "time": {
+        "q": "How long does it take to build a website?",
+        "a": "A complete business website normally takes 2–5 weeks from first call to launch."
+      },
+      "edit": {
+        "q": "Can I edit the content myself?",
+        "a": "Yes. If you want that, I set up a CMS where you log in and change text and images without touching any code."
+      },
+      "area": {
+        "q": "Do you only work with businesses in Luleå?",
+        "a": "No. I'm based in Luleå and work with businesses across Norrbotten and the rest of Sweden. In Luleå we can meet in person; otherwise remote works just as well."
+      },
+      "google": {
+        "q": "Will the site show up on Google?",
+        "a": "Technical SEO is part of every site: fast loading, proper headings and metadata, structured data and a sitemap. That is the foundation for showing up in local searches."
+      },
+      "after": {
+        "q": "What happens after launch?",
+        "a": "I'm still around for changes, troubleshooting and further development when something comes up."
+      }
+    }
   }
 }
