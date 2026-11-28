@@ -26,7 +26,7 @@
     },
     "lulea": {
       "title": "Hemsida i Luleå — webbutvecklare för företag i Norrbotten",
-      "description": "Webbutvecklare i Luleå som bygger hemsidor åt småföretag i Norrbotten. Fast pris innan start, offertformulär som ger förfrågningar och CMS om du vill ändra texterna själv."
+      "description": "Webbutvecklare i Luleå som bygger hemsidor åt småföretag i Norrbotten, från 2 900 kr + 249 kr/mån. Offertformulär och CMS om du vill ändra själv."
     }
   },
   "nav": {
@@ -253,7 +253,7 @@
     "faq": {
       "price": {
         "q": "Vad kostar en hemsida?",
-        "a": "Det beror på omfattningen — antal sidor och om du behöver offertformulär eller CMS. Du får alltid ett fast pris innan arbetet börjar."
+        "a": "Priserna börjar på 2 900 kr engångs + 249 kr/mån, exklusive moms — se paketen här på sidan. Behöver du något större, som webbutik, bokningssystem eller integrationer, får du ett fast pris innan arbetet börjar."
       },
       "time": {
         "q": "Hur lång tid tar det att få en hemsida byggd?",
@@ -274,6 +274,58 @@
       "after": {
         "q": "Vad händer efter lansering?",
         "a": "Jag finns kvar för ändringar, felsökning och vidareutveckling när något dyker upp."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Priser",
+    "title": "Tre paket, tydliga priser",
+    "intro": "Ett engångspris för bygget och en fast månadsavgift. Välj det paket som passar sajtens storlek.",
+    "popular": "Vanligast",
+    "oneOff": "engångs",
+    "cta": "Kom igång",
+    "ctaFor": " med paketet {name}",
+    "footnote": "Priser exklusive moms. Ingen bindningstid, en månads uppsägning. Domännamn tillkommer om du inte redan har ett. Behöver du något större – webbutik, bokningssystem eller integrationer – får du ett fast pris innan arbetet börjar.",
+    "catalogName": "Hemsidepaket",
+    "packages": {
+      "start": {
+        "name": "Start",
+        "price": "2 900 kr",
+        "monthly": "+ 249 kr/mån",
+        "features": [
+          "En sida (ensidessajt) med din verksamhet, tjänster och kontaktuppgifter",
+          "Kontaktformulär som mejlar dig",
+          "Anpassad för mobil",
+          "Teknisk sökmotoroptimering",
+          "Drift ingår"
+        ],
+        "schema": "Ensidessajt med din verksamhet, tjänster och kontaktuppgifter, kontaktformulär, mobilanpassning, teknisk sökmotoroptimering och drift. Månadsavgift 249 kr, exklusive moms."
+      },
+      "foretag": {
+        "name": "Företag",
+        "price": "5 900 kr",
+        "monthly": "+ 399 kr/mån",
+        "features": [
+          "Upp till 6 sidor",
+          "Offertformulär",
+          "CMS där du själv ändrar texter och bilder",
+          "Strukturerad data och sitemap för lokal synlighet på Google",
+          "Besöksstatistik",
+          "Drift ingår"
+        ],
+        "schema": "Upp till 6 sidor, offertformulär, CMS, strukturerad data och sitemap för lokal synlighet på Google, besöksstatistik och drift. Månadsavgift 399 kr, exklusive moms."
+      },
+      "plus": {
+        "name": "Plus",
+        "price": "9 900 kr",
+        "monthly": "+ 699 kr/mån",
+        "features": [
+          "Upp till 15 sidor",
+          "Allt i Företag",
+          "En timmes ändringar per månad ingår",
+          "Månadsrapport över besök och förfrågningar"
+        ],
+        "schema": "Upp till 15 sidor, allt i Företag, en timmes ändringar per månad och månadsrapport över besök och förfrågningar. Månadsavgift 699 kr, exklusive moms."
       }
     }
   }

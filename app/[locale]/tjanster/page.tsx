@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
 import Services from "@/components/sections/Services";
+import Pricing from "@/components/sections/Pricing";
 import Process from "@/components/sections/Process";
 import CTA from "@/components/sections/CTA";
 import { routing } from "@/i18n/routing";
@@ -41,6 +42,7 @@ export default async function ServicesPage({
     <>
       <PageHead eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
       <Services standalone />
+      <Pricing />
       <Process />
       <CTA />
     </>
