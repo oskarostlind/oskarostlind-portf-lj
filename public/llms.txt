@@ -1,0 +1,27 @@
+# Oskar Östlind
+
+> Webbutvecklare i Luleå, Sverige. Bygger kompletta hemsidor, frontend, backend och CRM-system åt företag i Norrbotten och resten av Sverige.
+
+Oskar Östlind är frilansande webbutvecklare med bas i Luleå (Norrbottens län). Han bygger hela kedjan själv: design, gränssnitt, databas, inloggning, betalflöden och drift. Kunder får ett fast pris innan arbetet börjar och kan följa bygget på en testlänk. Uppdrag tas i Luleå, Piteå, Boden, Älvsbyn, Kalix, Haparanda, Gällivare, Kiruna och på distans i övriga Sverige.
+
+Kontakt: info@oskarostlind.se — svar inom 1–3 arbetsdagar.
+
+## Tjänster
+
+- [Hemsida för företag i Luleå](https://oskarostlind.se/hemsida-lulea): Kompletta hemsidor åt småföretag i Luleå och Norrbotten, med offertformulär, teknisk SEO och CMS vid behov. Typisk leveranstid 2–5 veckor.
+- [Alla tjänster](https://oskarostlind.se/tjanster): Kompletta hemsidor, frontend (React, Next.js, TypeScript), backend och API (PostgreSQL, Prisma, Stripe) samt CRM och integrationer.
+
+## Arbeten
+
+- [JJ Bygg](https://oskarostlind.se/arbeten/jj-bygg): Webbplats för byggföretag med offertformulär.
+- [Timringskurs](https://oskarostlind.se/arbeten/timringskurs): Kurswebb där kunden redigerar innehållet själv.
+- [AvyraCards](https://oskarostlind.se/arbeten/avyracards): Digitalt visitkort kopplat till NFC-kort.
+- [NextWatch](https://oskarostlind.se/arbeten/nextwatch): Rekommendationsmotor för grupper.
+- [Kundnytt](https://oskarostlind.se/arbeten/kundnytt): Nyhetsbevakning levererad via mejl.
+- [Alla arbeten](https://oskarostlind.se/arbeten)
+
+## Om
+
+- [Om Oskar](https://oskarostlind.se/om)
+- [Kontakt](https://oskarostlind.se/kontakt)
+- [English version](https://oskarostlind.se/en)

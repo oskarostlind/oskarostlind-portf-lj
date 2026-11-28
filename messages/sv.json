@@ -2,11 +2,11 @@
   "meta": {
     "name": "Oskar Östlind",
     "role": "Webbutvecklare",
-    "siteTitle": "Oskar Östlind — Webbutvecklare",
-    "defaultDescription": "Jag bygger kompletta digitala lösningar: hemsidor, frontend, backend och CRM. Från första skiss till driftsatt system.",
+    "siteTitle": "Oskar Östlind — Webbutvecklare i Luleå",
+    "defaultDescription": "Webbutvecklare i Luleå. Jag bygger kompletta digitala lösningar åt företag i Norrbotten och resten av Sverige: hemsidor, frontend, backend och CRM.",
     "home": {
-      "title": "Oskar Östlind — Jag bygger digitala upplevelser som säljer",
-      "description": "Webbutvecklare som bygger kompletta digitala lösningar. Hemsidor, frontend, backend och CRM — från första skiss till driftsatt system."
+      "title": "Oskar Östlind — Webbutvecklare i Luleå | Hemsidor som säljer",
+      "description": "Webbutvecklare i Luleå som bygger hemsidor, frontend, backend och CRM åt företag i Norrbotten och resten av Sverige — från första skiss till driftsatt system."
     },
     "work": {
       "title": "Arbeten",
@@ -14,15 +14,19 @@
     },
     "services": {
       "title": "Tjänster",
-      "description": "Kompletta hemsidor, frontend, backend och API:er samt CRM-system och integrationer."
+      "description": "Kompletta hemsidor, frontend, backend och API:er samt CRM-system och integrationer. Webbutvecklare i Luleå för företag i hela Norrbotten."
     },
     "about": {
       "title": "Om mig",
-      "description": "Vem jag är, hur jag arbetar och vilka verktyg jag använder."
+      "description": "Webbutvecklare i Luleå: vem jag är, hur jag arbetar och vilka verktyg jag använder."
     },
     "contact": {
       "title": "Kontakt",
       "description": "Berätta vad du vill bygga så hör jag av mig inom 1–3 arbetsdagar."
+    },
+    "lulea": {
+      "title": "Hemsida i Luleå — webbutvecklare för företag i Norrbotten",
+      "description": "Webbutvecklare i Luleå som bygger hemsidor åt småföretag i Norrbotten. Fast pris innan start, offertformulär som ger förfrågningar och CMS om du vill ändra texterna själv."
     }
   },
   "nav": {
@@ -38,13 +42,14 @@
     "closeMenu": "Stäng meny",
     "skipToContent": "Hoppa till innehåll",
     "language": "Språk",
-    "switchTo": "Byt till engelska"
+    "switchTo": "Byt till engelska",
+    "lulea": "Hemsida Luleå"
   },
   "preloader": {
     "label": "Laddar"
   },
   "hero": {
-    "eyebrow": "Webbutvecklare · Sverige",
+    "eyebrow": "Webbutvecklare · Luleå",
     "titleLine1": "Jag bygger",
     "titleLine2": "digitala upplevelser",
     "titleLine3": "som säljer",
@@ -173,7 +178,7 @@
   "about": {
     "eyebrow": "Om mig",
     "title": "Jag bygger saker som ska hålla",
-    "intro": "Jag heter Oskar Östlind och bygger kompletta digitala lösningar — från gränssnittet folk klickar på till databasen och betalflödet bakom.",
+    "intro": "Jag heter Oskar Östlind, bor i Luleå och bygger kompletta digitala lösningar — från gränssnittet folk klickar på till databasen och betalflödet bakom.",
     "body1": "Jag började med Python och små skript. Det växte till Flask-applikationer med användare och betalningar, och därifrån vidare till Next.js, TypeScript och native iOS-appar. Den resan syns fortfarande i hur jag jobbar: jag vill förstå hela systemet, inte bara mitt lager av det.",
     "body2": "Just nu bygger jag mest på Next.js med TypeScript, PostgreSQL och Prisma, med Stripe för betalningar och Capacitor när något behöver bli en riktig app. Men verktyget är sällan poängen — poängen är att det som byggs ska gå att lita på.",
     "body3": "Jag tar uppdrag som frilans och jobbar helst nära den som beställer. Korta avstånd, snabba beslut och en testlänk du kan följa hela vägen.",
@@ -223,5 +228,53 @@
     "title": "Sidan finns inte",
     "body": "Länken kan vara gammal eller felstavad.",
     "cta": "Till startsidan"
+  },
+  "lulea": {
+    "eyebrow": "Luleå · Norrbotten",
+    "title": "Hemsida för företag i Luleå",
+    "intro": "Jag är webbutvecklare i Luleå och bygger hemsidor åt småföretag i Norrbotten — sidor som är snabba, syns på Google och ger förfrågningar.",
+    "body1": "Många lokala företag har en hemsida som mest existerar: långsam i mobilen, svår att hitta på Google och utan ett enkelt sätt att be om offert. Då går jobbet till den konkurrent som dyker upp först i sökningen.",
+    "body2": "Jag bygger hela sajten från grunden — struktur, design, innehåll på plats, kontakt- eller offertformulär, sökmotoroptimering och drift. Du får ett fast pris innan något byggs och kan följa arbetet på en testlänk hela vägen.",
+    "body3": "Jag utgår från Luleå, så här kan vi ses på plats när det behövs. Finns du i Piteå, Boden, Kalix, Gällivare eller Kiruna tar vi det lika gärna på telefon eller video.",
+    "includedTitle": "Det här ingår",
+    "included": {
+      "build": "Design och utveckling från grunden, anpassad för mobil",
+      "form": "Kontakt- eller offertformulär som mejlar dig direkt",
+      "seo": "Teknisk sökmotoroptimering så att du hittas lokalt på Google",
+      "cms": "CMS om du vill kunna ändra texter och bilder själv",
+      "launch": "Domän, driftsättning och besöksstatistik",
+      "care": "Förvaltning efter lansering — jag finns kvar när något behöver ändras"
+    },
+    "casesTitle": "Kundwebbar jag byggt",
+    "casesIntro": "Två exempel på sajter byggda åt mindre företag.",
+    "areasTitle": "Här jobbar jag",
+    "areasBody": "Jag utgår från Luleå och tar uppdrag i hela Norrbotten: Luleå, Piteå, Boden, Älvsbyn, Kalix, Haparanda, Gällivare och Kiruna. Arbetet sker digitalt, så övriga Sverige går lika bra.",
+    "faqTitle": "Vanliga frågor",
+    "faq": {
+      "price": {
+        "q": "Vad kostar en hemsida?",
+        "a": "Det beror på omfattningen — antal sidor och om du behöver offertformulär eller CMS. Du får alltid ett fast pris innan arbetet börjar."
+      },
+      "time": {
+        "q": "Hur lång tid tar det att få en hemsida byggd?",
+        "a": "En komplett företagshemsida tar normalt 2–5 veckor från första samtal till lansering."
+      },
+      "edit": {
+        "q": "Kan jag ändra innehållet själv?",
+        "a": "Ja. Vill du det sätter jag upp ett CMS där du loggar in och ändrar texter och bilder utan att röra någon kod."
+      },
+      "area": {
+        "q": "Jobbar du bara med företag i Luleå?",
+        "a": "Nej. Jag utgår från Luleå och jobbar med företag i hela Norrbotten och övriga Sverige. I Luleå kan vi ses på plats, annars går det lika bra på distans."
+      },
+      "google": {
+        "q": "Syns hemsidan på Google?",
+        "a": "Teknisk sökmotoroptimering ingår i varje sajt: snabb laddning, rätt rubriker och metadata, strukturerad data och en sitemap. Det är grunden för att synas i lokala sökningar."
+      },
+      "after": {
+        "q": "Vad händer efter lansering?",
+        "a": "Jag finns kvar för ändringar, felsökning och vidareutveckling när något dyker upp."
+      }
+    }
   }
 }

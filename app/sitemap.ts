@@ -6,6 +6,7 @@ const pages: [string, string][] = [
   ["", ""],
   ["/arbeten", "/en/work"],
   ["/tjanster", "/en/services"],
+  ["/hemsida-lulea", "/en/web-developer-lulea"],
   ["/om", "/en/about"],
   ["/kontakt", "/en/contact"],
 ];

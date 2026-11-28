@@ -92,8 +92,8 @@ export default function Footer() {
           <nav aria-label={nav("menu")}>
             <h2 className="eyebrow">{nav("menu")}</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {(["/arbeten", "/tjanster", "/om", "/kontakt"] as const).map((href, i) => {
-                const label = nav((["work", "services", "about", "contact"] as const)[i]);
+              {(["/arbeten", "/tjanster", "/hemsida-lulea", "/om", "/kontakt"] as const).map((href, i) => {
+                const label = nav((["work", "services", "lulea", "about", "contact"] as const)[i]);
                 return (
                   <li key={href}>
                     <Link
@@ -118,7 +118,7 @@ export default function Footer() {
               suppressHydrationWarning
             >
               {time ?? "--:--:--"}{" "}
-              <span className="text-[var(--color-dim)]">Stockholm</span>
+              <span className="text-[var(--color-dim)]">{site.locality}</span>
             </p>
             <ul className="mt-6 space-y-2.5 text-sm">
               <li>

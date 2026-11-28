@@ -9,6 +9,7 @@ export const routing = defineRouting({
     "/arbeten": { sv: "/arbeten", en: "/work" },
     "/arbeten/[slug]": { sv: "/arbeten/[slug]", en: "/work/[slug]" },
     "/tjanster": { sv: "/tjanster", en: "/services" },
+    "/hemsida-lulea": { sv: "/hemsida-lulea", en: "/web-developer-lulea" },
     "/om": { sv: "/om", en: "/about" },
     "/kontakt": { sv: "/kontakt", en: "/contact" },
   },

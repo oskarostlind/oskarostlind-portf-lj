@@ -6,6 +6,11 @@ export const site = {
   github: "https://github.com/oskarostlind",
   linkedin: "https://www.linkedin.com/in/oskar-östlind-8a5b59234/",
   timezone: "Europe/Stockholm",
+  /** Ort och upptagningsområde — används i strukturerad data och llms.txt. */
+  locality: "Luleå",
+  region: "Norrbottens län",
+  country: "SE",
+  areas: ["Luleå", "Piteå", "Boden", "Älvsbyn", "Kalix", "Haparanda", "Gällivare", "Kiruna"],
 } as const;
 
 /* Här låg tidigare `calLink` (Cal.com-bokning) och `analyticsToken`
