@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import nodemailer from "nodemailer";
 import { site } from "@/lib/site";
+import { recordInquiry } from "@/lib/inquiries";
 
 export const runtime = "nodejs";
 
@@ -161,11 +162,13 @@ export async function POST(request: Request) {
         </div>
       `,
     });
-
   } catch (error) {
     console.error("Kunde inte skicka kontaktmejl:", error);
     return NextResponse.json({ error: "server" }, { status: 500 });
   }
+
+  // Räkna förfrågan (utan personuppgifter). Kastar aldrig.
+  await recordInquiry();
 
   // Autosvar till avsändaren. Misslyckas det har förfrågan ändå kommit fram,
   // så besökaren får ett lyckat svar — felet loggas bara.
