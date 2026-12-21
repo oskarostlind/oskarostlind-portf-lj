@@ -7,6 +7,7 @@ Regler och mål för SEO/GEO-agenten på den här sajten. Oskar äger filen. Age
 - **Domän:** oskarostlind.se
 - **Vad den är och för vem:** Portfolio för Oskar Östlind, webbutvecklare i Luleå som bygger hemsidor, frontend, backend och CRM åt företag.
 - **Språk och marknad:** Svenska, Norrbotten och resten av Sverige
+- **Produktionsbranch (PR:er går hit):** master
 
 ## Mål
 - **Vad ett bra besök leder till (`goal`):** Skickar förfrågan
@@ -36,4 +37,6 @@ Frågor där sajten borde nämnas. Agenten ställer dem varje vecka och noterar 
 
 ## Kontroller före merge
 Kommandon som måste gå igenom innan agenten får merga något:
-`npm run lint && npm run typecheck && npm run build`
+`npm run typecheck && npm run build`
+
+Inte `npm run lint` – ESLint är inte konfigurerat, så kommandot stannar på en fråga.
